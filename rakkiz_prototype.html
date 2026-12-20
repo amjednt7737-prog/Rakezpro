@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>ركّز | Focus</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#071426,#0d2340);color:#f4f8ff;font-family:system-ui,"Noto Sans Arabic",sans-serif;min-height:100vh;padding:16px}
+main{max-width:480px;margin:auto}.brand{text-align:center;margin:10px 0 18px}.brand .logo{font-size:38px}.brand h1{margin:0;font-size:29px;color:#66d9ff}.brand p{color:#a7bdd5;margin:6px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#0b1c30;padding:6px;border:1px solid #254565;border-radius:16px;position:sticky;top:5px;z-index:2}
+nav button{background:transparent;border:0;border-radius:11px;color:#a9c3dd;padding:9px 3px;font-size:11px;font-family:inherit}nav button span{display:block;font-size:18px;margin-bottom:3px}nav button.active{background:#087eae;color:white}
+.panel{background:#102742;border:1px solid #254565;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 10px 30px #0002}
+h2{font-size:18px;margin:0 0 14px}.choices{display:flex;gap:9px}.choices button{flex:1;background:#173858;color:#eaf5ff;border:1px solid #315b80;border-radius:13px;padding:12px;font-size:16px}.choices button.active{background:#087eae;border-color:#66d9ff}
+.timer{text-align:center;font-size:58px;font-weight:700;letter-spacing:2px;margin:20px 0;color:#66d9ff}.state{text-align:center;color:#b6cce1}.start{width:100%;padding:15px;border:0;border-radius:15px;background:#13b8d9;color:#041521;font-size:18px;font-weight:800;margin-top:14px}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:10px}.app{background:#173858;padding:12px;border-radius:12px;display:flex;align-items:center;gap:8px}.app input{accent-color:#13b8d9;width:18px;height:18px}.hint{font-size:12px;color:#9bb5ce;line-height:1.7}.hidden{display:none}.complete{text-align:center;color:#7cf2b0;font-weight:700}
+.setting{display:flex;justify-content:space-between;align-items:center;background:#173858;padding:13px;border-radius:12px;margin:9px 0}
+.chatbox{display:flex;gap:8px;margin-top:12px}.chatbox textarea{flex:1;min-width:0;background:#0b1c30;color:#f4f8ff;border:1px solid #315b80;border-radius:13px;padding:12px;font:inherit;resize:vertical}.chatbox button{background:#13b8d9;color:#041521;border:0;border-radius:13px;padding:0 15px;font-weight:800;font-family:inherit}
+.message{background:#173858;padding:12px 14px;border-radius:14px;margin:10px 0;line-height:1.7;white-space:pre-wrap}.message.user{background:#075a80}.message.ai{border:1px solid #315b80}.chatlog{min-height:120px;max-height:330px;overflow:auto}
+</style></head>
+<body><main>
+<header class="brand"><div class="logo">🎯</div><h1>ركّز</h1><p>وقتك لك… لا للمشتتات</p></header>
+<nav aria-label="التنقل">
+<button class="active" data-tab="home"><span>⏱️</span>الرئيسية</button>
+<button data-tab="apps"><span>📵</span>التطبيقات</button>
+<button data-tab="stats"><span>📈</span>الإحصائيات</button>
+<button data-tab="settings"><span>⚙️</span>الإعدادات</button>
+<button data-tab="ai"><span>🤖</span>اسأل AI</button>
+</nav>
+
+<section id="home" class="tab panel"><h2>⏱️ اختر مدة التركيز</h2><div class="choices">
+<button data-min="25" class="active">25 دقيقة</button><button data-min="45">45 دقيقة</button><button data-min="60">60 دقيقة</button>
+</div><div class="timer" id="timer">25:00</div><div class="state" id="state">جاهز لجلسة تركيز جديدة</div><button class="start" id="start">ابدأ التركيز</button><p class="hint">أثناء الجلسة لن يظهر زر إنهاء أو إيقاف مؤقت. النموذج التجريبي يشغّل المؤقت فقط؛ حجب التطبيقات فعليًا يتطلب إصدار أندرويد بصلاحيات مناسبة.</p></section>
+
+<section id="apps" class="tab panel hidden"><h2>📵 التطبيقات التي تشتتك</h2><div class="apps">
+<label class="app"><input type="checkbox" checked> Instagram</label><label class="app"><input type="checkbox" checked> TikTok</label><label class="app"><input type="checkbox" checked> YouTube</label><label class="app"><input type="checkbox"> Facebook</label><label class="app"><input type="checkbox"> ألعاب</label><label class="app"><input type="checkbox"> أخرى</label>
+</div><p class="hint">تحديد التطبيقات هنا للعرض التجريبي فقط.</p></section>
+
+<section id="stats" class="tab panel hidden"><h2>📈 إحصائيات اليوم</h2><p>جلسات مكتملة: <b id="sessions">0</b></p><p>وقت التركيز: <b id="minutes">0</b> دقيقة</p><p class="hint">تُحدّث الإحصائيات عند اكتمال جلسة المؤقت.</p></section>
+
+<section id="settings" class="tab panel hidden"><h2>⚙️ الإعدادات</h2><label class="setting">صوت عند انتهاء الجلسة <input id="sound" type="checkbox" checked></label><label class="setting">اهتزاز (تجريبي) <input type="checkbox"></label><div class="setting">المظهر <select id="theme"><option>داكن</option><option>فاتح (تجريبي)</option></select></div><p class="hint">هذه الخيارات شكلية في النموذج الحالي.</p></section>
+
+<section id="ai" class="tab panel hidden"><h2>🤖 اسأل AI</h2><p class="hint">اسأل عن تنظيم وقتك أو الدراسة أو طرق تقليل التشتت. هذه النسخة تعرض ردودًا تجريبية محلية وليست متصلة بخدمة ذكاء اصطناعي حقيقية بعد.</p><div id="chatlog" class="chatlog"><div class="message ai">أهلًا! 👋 كيف أساعدك على التركيز اليوم؟</div></div><form id="askform" class="chatbox"><textarea id="question" rows="2" placeholder="اكتب سؤالك هنا..." required></textarea><button type="submit">إرسال</button></form></section>
+</main>
+<script>
+let chosen=25,remaining=chosen*60,running=false,interval=null,sessions=0,total=0;
+const timer=document.getElementById('timer'),state=document.getElementById('state'),start=document.getElementById('start');
+function show(){timer.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+document.querySelectorAll('nav [data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav [data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))}));
+document.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click',()=>{if(running)return;document.querySelectorAll('[data-min]').forEach(x=>x.classList.remove('active'));b.classList.add('active');chosen=+b.dataset.min;remaining=chosen*60;show();state.textContent='جاهز لجلسة تركيز جديدة'}));
+start.addEventListener('click',()=>{if(running)return;running=true;start.disabled=true;start.textContent='الجلسة جارية — ركّز';state.textContent='أحسنت، استمر حتى انتهاء الوقت';interval=setInterval(()=>{remaining--;show();if(remaining<=0){clearInterval(interval);running=false;sessions++;total+=chosen;document.getElementById('sessions').textContent=sessions;document.getElementById('minutes').textContent=total;state.textContent='🎉 اكتملت جلسة التركيز!';start.disabled=false;start.textContent='ابدأ جلسة جديدة';remaining=chosen*60;show()}},1000)});
+document.getElementById('askform').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('question'),q=input.value.trim();if(!q)return;const log=document.getElementById('chatlog');const user=document.createElement('div');user.className='message user';user.textContent=q;log.appendChild(user);const answer=document.createElement('div');answer.className='message ai';answer.textContent='هذا رد تجريبي داخل النموذج. عند ربط التطبيق بخدمة AI، سأتمكن من الإجابة عن سؤالك: «'+q+'»';log.appendChild(answer);input.value='';log.scrollTop=log.scrollHeight});
+document.getElementById('theme').addEventListener('change',e=>{if(e.target.value.startsWith('فاتح')){document.body.style.background='#eaf2f9';document.body.style.color='#102742'}else{document.body.style.background='linear-gradient(160deg,#071426,#0d2340)';document.body.style.color='#f4f8ff'}});
+show();
+</script></body></html>
